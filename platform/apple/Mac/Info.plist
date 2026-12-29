@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+    <key>CFBundleDisplayName</key><string>饭搭岛</string>
+    <key>CFBundleExecutable</key><string>Fandadao</string>
+    <key>CFBundleIdentifier</key><string>com.heliuai.fandadao.mac</string>
+    <key>CFBundleName</key><string>饭搭岛</string>
+    <key>CFBundleIconFile</key><string>Island.icns</string>
+    <key>CFBundleVersion</key><string>10101</string>
+    <key>CFBundleShortVersionString</key><string>1.1.1</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>NSHumanReadableCopyright</key><string>合流 HELIU · 各自出发，一起开饭。</string>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>LSMultipleInstancesProhibited</key><true/>
+    <key>LSApplicationCategoryType</key><string>public.app-category.lifestyle</string>
+    <key>NSLocationUsageDescription</key><string>点按定位时读取一次位置，用来选择出发点并比较饭友路程。你可改选地铁站。</string>
+    <key>NSLocationWhenInUseUsageDescription</key><string>仅在点按定位时读取一次位置。保存后同桌饭友可见出发点，也可手动选择地标。</string>
+    <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+    <key>NSLocalNetworkUsageDescription</key><string>开启同一 Wi-Fi 邀请后，允许朋友从当前网络加入饭局。</string>
+</dict>
+</plist>

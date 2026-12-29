@@ -1,0 +1,12 @@
+<resources>
+    <color name="night">#0B0E14</color>
+    <color name="logo">#211B2D</color>
+    <style name="DineTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:statusBarColor">@color/night</item>
+        <item name="android:navigationBarColor">@color/night</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#DCFA75</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

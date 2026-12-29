@@ -1,0 +1,320 @@
+.access-rows {
+  margin-block: 14px 2px;
+}
+.access-rows .full-link {
+  border-top: 1px solid var(--line);
+  min-height: 46px;
+  color: var(--ink);
+  gap: 11px;
+}
+.access-rows .full-link svg:first-child,
+.account-title svg,
+.access-story svg {
+  color: var(--accent);
+  flex: none;
+}
+.access-rows .full-link svg:last-child {
+  margin-left: auto;
+}
+.access-rows .full-link:hover,
+.fix-details {
+  color: var(--accent);
+}
+.access-form,
+.access-form label,
+.access-story {
+  display: grid;
+  gap: 15px;
+}
+.access-form {
+  margin-top: 18px;
+}
+.access-form label {
+  font-size: 14px;
+  color: var(--text);
+  gap: 7px;
+}
+.access-form .btn {
+  margin-top: 6px;
+}
+.access-tabs {
+  display: flex;
+  background: var(--page);
+  padding: 4px;
+  border-radius: 12px;
+  gap: 5px;
+  margin-bottom: 17px;
+}
+.access-tabs button {
+  flex: 1;
+  border-radius: 9px;
+  height: 37px;
+  color: var(--muted);
+}
+.access-tabs button[aria-pressed='true'] {
+  background: var(--raised);
+  color: var(--accent);
+  font-weight: 650;
+}
+.account-title,
+.access-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.access-actions {
+  justify-content: flex-end;
+  margin-block: 18px 3px;
+}
+.access-story > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.access-story {
+  margin-block: 22px;
+}
+.access-story svg {
+  margin-top: 2px;
+}
+.access-story p,
+.online-action p,
+.fix-details {
+  font-size: 13px;
+  line-height: 1.68;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.fix-details {
+  color: var(--mint);
+}
+.app-art,
+.gate-art {
+  background:
+    linear-gradient(90deg, #09111eed 0%, #0a142a99 36%, transparent 66%),
+    url('/images/daonight.webp') 61% 52% / cover;
+}
+.app-art {
+  padding: 22px 18px;
+  border-radius: 14px;
+  min-height: 127px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.app-art .logo img {
+  width: 108px;
+  height: auto;
+}
+.app-art p {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+  text-shadow: 0 1px 3px #111;
+}
+.sign-in-view {
+  min-height: 100svh;
+  background: var(--page);
+}
+.gate-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(395px, 60svh, 690px);
+  background-position: 59% 53%;
+}
+.gate-art::after {
+  position: absolute;
+  content: '';
+  inset: auto 0 0;
+  height: 20%;
+  background: linear-gradient(transparent, var(--page));
+  pointer-events: none;
+}
+.gate-art h1 {
+  font-size: clamp(50px, 5.25vw, 82px);
+  line-height: 1.23;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-top: clamp(34px, 6vh, 86px);
+}
+.gate-art h1 span {
+  color: var(--accent);
+}
+.gate-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding-block: 38px 64px;
+}
+.gate-entry p {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  line-height: 2.45;
+  font-weight: 500;
+  color: var(--text);
+}
+.gate-entry p svg {
+  color: var(--accent);
+  width: 18px;
+}
+.gate-entry > div:last-child {
+  display: grid;
+  gap: 9px;
+  min-width: 250px;
+}
+.gate-entry a {
+  min-height: 49px;
+}
+.device-mode {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 26px;
+}
+.device-mode > span {
+  white-space: nowrap;
+}
+.device-mode .online-action {
+  text-align: right;
+}
+.device-mode .online-action .btn {
+  font-size: 13px;
+  color: var(--accent);
+  height: 26px;
+  min-height: 26px;
+  padding: 0;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+}
+.online-action .error {
+  color: #ffb3a2;
+}
+@media (max-width: 760px) {
+  .gate-art {
+    background:
+      linear-gradient(0deg, var(--page), transparent 37%),
+      linear-gradient(180deg, #060c19ce, transparent 50%),
+      url('/images/daonight.webp') 82% 44% / auto 105% no-repeat;
+    align-items: flex-start;
+    padding-top: max(22px, env(safe-area-inset-top));
+    min-height: clamp(348px, 54svh, 540px);
+  }
+  .gate-art h1 {
+    font-size: clamp(32px, 6.6vw, 47px);
+    margin-top: 22px;
+    line-height: 1.26;
+    text-shadow: 0 1px 12px #0009;
+  }
+  .gate-entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 6px 8px 38px;
+  }
+  .gate-entry p {
+    font-size: 14px;
+  }
+  .gate-entry > div:last-child {
+    min-width: 0;
+  }
+  .access-form input,
+  .modal-content input,
+  .join-card input {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.share-choice {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.share-web {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+}
+.share-web p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.share-web .online-action .btn {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--accent);
+  min-height: 36px;
+}
+.disband {
+  color: #efa49a;
+}
+.danger-action {
+  background: #ffab96;
+  color: #35150b;
+}
+.danger-action:hover {
+  background: #ffbda9;
+}
+.navbar {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.join-page {
+  padding-top: max(24px, calc(env(safe-area-inset-top, 0px) + 16px));
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 32px);
+}
+.dinner-map.full {
+  top: env(safe-area-inset-top, 0px);
+  left: env(safe-area-inset-left, 0px);
+  right: env(safe-area-inset-right, 0px);
+  bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  body {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  .navbar nav {
+    padding-inline: max(8px, env(safe-area-inset-left, 0px)) max(8px, env(safe-area-inset-right, 0px));
+  }
+  .modal-overlay {
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+}
+
+.software-credits {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.software-credits summary {
+  cursor: pointer;
+  color: var(--accent);
+  padding-block: 7px;
+}
+.software-credits pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  font-size: 12px;
+  max-width: 100%;
+}

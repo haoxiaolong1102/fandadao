@@ -1,0 +1,947 @@
+.navbar nav svg {
+  display: none;
+}
+.filters {
+  container-name: controls;
+  container-type: inline-size;
+}
+@container controls (max-width:735px) {
+  .filters > button {
+    padding: 0 11px;
+    gap: 5px;
+    font-size: 13.5px;
+  }
+  .filters > button > .caret {
+    width: 14px;
+  }
+}
+@container controls (max-width:675px) {
+  .filters > button {
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .filters > button.my-start .caret {
+    display: none;
+  }
+  .filters > button > svg:not(.caret) {
+    width: 16px;
+    height: 16px;
+  }
+}
+@container controls (max-width:625px) and (min-width:452px) {
+  .filters > button {
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .filters > button.my-start {
+    width: 40px;
+    flex: none;
+  }
+  .filters > button.my-start span {
+    display: none;
+  }
+}
+@container controls (max-width:550px) and (min-width:452px) {
+  .filters > button > .caret {
+    display: none;
+  }
+  .filters > button {
+    padding: 0 9px;
+    gap: 5px;
+  }
+}
+@media (min-width: 1530px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1.47fr) minmax(485px, 1fr);
+  }
+  .restaurant-card {
+    gap: 24px;
+  }
+  .restaurant-body {
+    gap: 12px;
+  }
+  .card-title {
+    font-size: 19px;
+  }
+  .food-meta {
+    font-size: 15px;
+  }
+  .btn.vote-btn {
+    min-height: 36px;
+    padding: 0 17px;
+  }
+  .filters > button {
+    padding: 0 15px;
+  }
+  .title-line {
+    margin-top: 40px;
+  }
+}
+@media (min-width: 961px) and (max-height: 850px) {
+  :root {
+    --nav: 69px;
+    --card-gap: 13px;
+  }
+  .title-line {
+    margin-top: 24px;
+    margin-bottom: 21px;
+  }
+  .workspace {
+    row-gap: 15px;
+    padding-bottom: 14px;
+  }
+  .restaurant-card {
+    --inset: 13px;
+  }
+  .restaurant-body {
+    gap: 6px;
+  }
+  .map-insight {
+    padding: 14px;
+  }
+}
+@media (min-width: 961px) and (max-height: 787px) {
+  :root {
+    --nav: 64px;
+    --card-gap: 12px;
+  }
+  .title-line {
+    margin-top: 19px;
+    margin-bottom: 16px;
+  }
+  .workspace {
+    row-gap: 13px;
+  }
+  .title-line h1 {
+    font-size: 30px;
+  }
+  .restaurant-card {
+    --inset: 11px;
+  }
+  .restaurant-body {
+    gap: 5px;
+    padding-top: 1px;
+  }
+  .map-insight {
+    padding: 11px 13px;
+  }
+}
+@media (min-width: 961px) and (max-width: 1210px) {
+  :root {
+    --shell: 93%;
+    --gap: 20px;
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1.36fr) minmax(416px, 1fr);
+  }
+  .filters {
+    gap: 7px;
+  }
+  .restaurant-card {
+    --inset: 13px;
+    gap: 14px;
+  }
+  .food-thumb {
+    max-width: 33.5%;
+  }
+  .restaurant-body {
+    padding-right: 0;
+  }
+  .card-title {
+    font-size: 16px;
+  }
+  .travel-meta {
+    font-size: 13px;
+  }
+  .food-meta {
+    gap: 8px;
+    font-size: 13.5px;
+  }
+  .reason {
+    font-size: 11.5px;
+  }
+  .map-insight {
+    gap: 10px;
+    padding: 13px;
+  }
+  .insight-next {
+    margin-left: 0;
+  }
+  .nav-actions {
+    gap: 16px;
+  }
+  .people-actions {
+    gap: 16px;
+  }
+}
+@media (max-width: 960px) {
+  :root {
+    --nav: 68px;
+    --shell: min(93%, 810px);
+  }
+  .navbar-inner {
+    gap: 34px;
+  }
+  .navbar nav {
+    gap: 23px;
+  }
+  .navbar nav button {
+    font-size: 14px;
+  }
+  .nav-actions {
+    gap: 13px;
+  }
+  .profile-trigger > span:not(.avatar),
+  .profile-trigger .caret,
+  .nav-actions .separate {
+    display: none;
+  }
+  .title-line {
+    margin: 26px 0 20px;
+  }
+  .city-weather {
+    gap: 12px;
+  }
+  .people-actions {
+    gap: 13px;
+  }
+  .participants {
+    gap: 5px;
+  }
+  .participants .faces {
+    margin-right: 3px;
+  }
+  .participants > span:not(.faces) {
+    font-size: 13px;
+  }
+  .participants .caret {
+    display: none;
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto clamp(455px, 55vh, 540px) auto auto auto auto;
+    grid-template-areas: 'filters' 'map' 'notes' 'listhead' 'cards' 'more';
+    gap: 15px;
+  }
+  .map-notes {
+    margin-top: -5px;
+    margin-bottom: 8px;
+  }
+  .restaurant-list,
+  .skeletons {
+    height: auto;
+    grid-template-rows: repeat(3, 180px);
+  }
+  .restaurant-card {
+    --inset: 15px;
+    gap: 20px;
+  }
+  .card-title {
+    font-size: 18px;
+  }
+  .filters {
+    gap: 8px;
+  }
+  .filters > button {
+    padding: 0 12px;
+    font-size: 14px;
+    gap: 7px;
+  }
+  .list-heading h2 button {
+    font-size: 19px;
+  }
+  .confirmed {
+    height: auto;
+  }
+  .confirmed .confirmed-image {
+    height: 230px;
+    flex: auto;
+  }
+  .favorites-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --shell: calc(100% - 40px);
+    --nav: 62px;
+  }
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  .navbar,
+  .navbar-inner {
+    position: static;
+  }
+  .navbar-inner {
+    gap: 14px;
+  }
+  .navbar nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 0;
+    height: calc(62px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #10141bfa;
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -2px 12px #00000040;
+    backdrop-filter: blur(12px);
+  }
+  .navbar nav button {
+    flex: 1;
+    flex-direction: column;
+    font-size: 11.5px;
+    gap: 3px;
+    color: var(--soft);
+    font-weight: 500;
+  }
+  .navbar nav svg {
+    display: block;
+  }
+  .navbar nav .active svg {
+    stroke-width: 2.15;
+  }
+  .navbar nav button.active::after {
+    display: none;
+  }
+  .nav-actions {
+    gap: 12px;
+  }
+  .nav-new {
+    min-height: 34px;
+    font-size: 13px;
+    padding: 0 12px 0 9px;
+    gap: 4px;
+  }
+  .nav-new svg {
+    width: 17px;
+  }
+  .profile-trigger .avatar {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .title-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin: 21px 0 16px;
+  }
+  .heading {
+    justify-content: space-between;
+  }
+  .city-weather {
+    gap: 11px;
+  }
+  .city-weather button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .city-weather button svg {
+    width: 15px;
+  }
+  .city-weather .weather {
+    gap: 4px;
+  }
+  .city-weather .weather svg {
+    width: 18px;
+  }
+  .btn.invite {
+    min-height: 34px;
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  .btn.invite svg {
+    width: 16px;
+    height: 16px;
+  }
+  .participants .avatar,
+  .participants .face-count {
+    width: 31px !important;
+    height: 31px !important;
+  }
+  .participants {
+    gap: 7px;
+  }
+  .participants .caret {
+    display: block;
+    margin-left: -3px;
+  }
+  .workspace {
+    gap: 13px;
+    grid-template-rows: auto clamp(340px, 44svh, 430px) auto auto auto auto;
+  }
+  .filters {
+    display: flex;
+    overflow: auto;
+    scrollbar-width: none;
+    gap: 7px;
+    margin-right: -20px;
+    margin-left: -20px;
+    padding: 1px 20px;
+    container-type: normal;
+  }
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+  .filters > button {
+    height: 36px;
+    border-radius: 11px;
+    padding: 0 10px;
+    gap: 6px;
+    flex: none;
+    font-size: 13px;
+  }
+  .filters > button > svg:not(.caret) {
+    width: 15px;
+    height: 15px;
+  }
+  .filters > button > .caret {
+    display: block;
+    width: 13px;
+  }
+  .filters > button.my-start {
+    width: auto;
+  }
+  .filters > button.my-start span {
+    display: inline-block;
+  }
+  .dinner-map {
+    border-radius: 16px;
+  }
+  .map-tools {
+    left: 12px;
+    top: 12px;
+    gap: 6px;
+  }
+  .map-full {
+    top: 12px;
+    right: 12px;
+  }
+  .map-tool {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+  }
+  .map-tool.traffic-control {
+    height: 34px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .map-right {
+    bottom: 23px;
+    right: 12px;
+    gap: 8px;
+  }
+  .map-tool.zoom {
+    height: 70px;
+  }
+  .map-tool svg {
+    width: 17px;
+  }
+  .map-credit {
+    font-size: 9px;
+  }
+  .person-pic {
+    padding: 1.5px;
+    border-width: 2.5px;
+  }
+  .person-pic .avatar {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .person-info {
+    font-size: 11.5px;
+    gap: 4px;
+    padding: 4px 7px;
+  }
+  .person-marker {
+    gap: 3px;
+  }
+  .person-info b {
+    max-width: 3.4em;
+  }
+  .pin-body {
+    height: 30px;
+    width: 30px;
+    font-size: 14px;
+  }
+  .map-pin.selected .pin-body {
+    width: 43px;
+    height: 43px;
+    margin-bottom: 6px;
+    border-width: 2px;
+  }
+  .map-pin.selected .pin-body .pin-bowl {
+    width: 27px;
+  }
+  .map-pin {
+    gap: 6px;
+  }
+  .map-name {
+    font-size: 12px;
+    padding: 7px 6px 7px 10px;
+    max-width: 126px;
+  }
+  .pin-range {
+    width: 74px;
+    height: 74px;
+  }
+  .map-insight {
+    bottom: 22px;
+    left: 12px;
+    border-radius: 12px;
+    padding: 9px 11px;
+    gap: 8px;
+    max-width: calc(100% - 74px);
+  }
+  .magic-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+  .magic-badge svg {
+    width: 18px;
+  }
+  .insight-copy {
+    gap: 2px;
+  }
+  .insight-copy strong {
+    font-size: 13.5px;
+  }
+  .insight-copy small {
+    font-size: 11px;
+  }
+  .insight-next {
+    margin: 0;
+    width: 15px;
+  }
+  .map-notes button {
+    font-size: 11px;
+  }
+  .map-notes {
+    margin-bottom: 3px;
+  }
+  .restaurant-card {
+    gap: 15px;
+    --inset: 13px;
+  }
+  .restaurant-list,
+  .skeletons {
+    grid-template-rows: repeat(3, 166px);
+    gap: 12px;
+  }
+  .restaurant-body {
+    gap: 7px;
+    padding-top: 1px;
+    padding-right: 0;
+  }
+  .card-title {
+    font-size: 16.5px;
+  }
+  .food-meta {
+    gap: 9px;
+    font-size: 13.5px;
+  }
+  .travel-meta {
+    font-size: 13px;
+  }
+  .library .title-line {
+    display: flex;
+    margin-top: 26px;
+  }
+  .library h1 {
+    font-size: 25px;
+  }
+  .room-row,
+  .favorite-row {
+    gap: 12px;
+    padding: 14px;
+  }
+  .room-day {
+    width: 62px;
+    height: 66px;
+  }
+  .room-day b {
+    font-size: 15px;
+  }
+  .room-members {
+    display: none;
+  }
+  .room-label {
+    margin-left: auto;
+  }
+  .library h3 {
+    font-size: 15.5px;
+  }
+  .room-description p,
+  .favorite-row p {
+    font-size: 12.5px;
+  }
+  .room-description p {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .toast {
+    bottom: 86px;
+    min-width: 0;
+    width: max-content;
+  }
+}
+@media (max-width: 490px) {
+  :root {
+    --shell: calc(100% - 32px);
+  }
+  .filters {
+    margin-right: -16px;
+    margin-left: -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .navbar-inner,
+  .nav-actions {
+    gap: 10px;
+  }
+  .nav-actions .chat-trigger {
+    width: 30px;
+  }
+  .red-dot {
+    right: 2px;
+  }
+  .city-weather .city svg:not(.caret) {
+    display: none;
+  }
+  .map-notes {
+    margin-top: -4px;
+  }
+  .map-notes .source-note {
+    font-size: 10.5px;
+    gap: 1px;
+  }
+  .map-notes .source-note i {
+    display: none;
+  }
+  .list-heading h2,
+  .list-heading h2 button {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .list-heading h2 button svg {
+    width: 21px;
+  }
+  .list-tools {
+    gap: 10px;
+  }
+  .list-tools button {
+    font-size: 12.5px;
+  }
+  .restaurant-card {
+    gap: 12px;
+    --inset: 11px;
+    border-radius: 16px;
+  }
+  .restaurant-list,
+  .skeletons {
+    grid-template-rows: repeat(3, 148px);
+  }
+  .food-thumb {
+    max-width: 33%;
+    border-radius: 10px;
+  }
+  .food-thumb .food-image {
+    width: 100%;
+    transform: none;
+    left: 0;
+    aspect-ratio: auto;
+    background-size: auto 302%;
+  }
+  .rank {
+    width: 21px;
+    height: 21px;
+    top: 6px;
+    left: 6px;
+    font-size: 12px;
+    border-radius: 7px;
+  }
+  .restaurant-body {
+    gap: 5px;
+  }
+  .card-title {
+    font-size: 15.5px;
+    letter-spacing: -0.04em;
+  }
+  .heart {
+    width: 27px;
+  }
+  .heart svg {
+    width: 18px;
+  }
+  .food-meta {
+    font-size: 12.5px;
+    gap: 7px;
+  }
+  .food-meta .rating {
+    font-size: 13px;
+  }
+  .food-meta .rating svg {
+    width: 13px;
+  }
+  .travel-meta {
+    font-size: 12px;
+  }
+  .travel-meta .reason {
+    font-size: 11px;
+    border-radius: 5px;
+    padding: 3px 6px;
+    margin-left: 1px;
+  }
+  .btn.vote-btn {
+    font-size: 12.5px;
+    min-height: 30px;
+    padding: 0 11px;
+    gap: 5px;
+  }
+  .vote-row .voters {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .vote-row .faces .avatar {
+    width: 21px !important;
+    height: 21px !important;
+  }
+  .favorite-open {
+    gap: 12px;
+  }
+  .favorite-open .food-image {
+    width: 76px;
+    height: 76px;
+  }
+  .room-row > svg {
+    display: none;
+  }
+  .room-label {
+    font-size: 11.5px;
+    padding: 4px 7px;
+  }
+}
+@media (max-width: 370px) {
+  .nav-new {
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  .city-weather {
+    gap: 6px;
+  }
+  .city-weather button {
+    font-size: 12px;
+  }
+  .list-heading h2 button {
+    font-size: 16px;
+  }
+  .restaurant-card {
+    gap: 9px;
+    --inset: 9px;
+  }
+  .card-title {
+    font-size: 14px;
+  }
+  .filters > button {
+    font-size: 12px;
+  }
+  .map-insight {
+    gap: 6px;
+  }
+  .map-insight .insight-next {
+    display: none;
+  }
+  .insight-copy strong {
+    font-size: 13px;
+  }
+  .insight-copy small {
+    font-size: 10.5px;
+  }
+  .vote-row .faces .avatar:nth-child(n + 3) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.mode-expanded {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mode-expanded > svg:not(.caret) {
+  width: 17px;
+  height: 17px;
+  color: var(--text);
+}
+.mode-compact,
+.compact-insight {
+  display: none;
+}
+@media (max-width: 760px) {
+  .workspace {
+    grid-template-rows: auto clamp(328px, 41svh, 400px) auto auto auto auto;
+  }
+  .map-insight {
+    padding: 7px 11px;
+    gap: 7px;
+  }
+  .map-insight .magic-badge {
+    width: 20px;
+    height: 20px;
+    background: transparent;
+  }
+  .insight-copy {
+    display: none;
+  }
+  .compact-insight {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 550;
+  }
+  .compact-insight i {
+    color: var(--soft);
+    margin: 0 2px;
+  }
+}
+@media (max-width: 610px) {
+  .mode-expanded,
+  .filters > button.my-start,
+  .filters .price-prefix {
+    display: none;
+  }
+  .filters .mode-compact {
+    display: block;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: auto auto auto 36px;
+    padding-inline: 0;
+    margin: 0;
+    overflow: visible;
+  }
+  .filters > button {
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 6px;
+    font-size: 12.5px;
+    gap: 4px;
+    letter-spacing: -0.01em;
+  }
+  .filters > button .caret,
+  .filters > button > svg:not(.caret) {
+    width: 13px;
+  }
+  .filters > button .mode-compact {
+    width: 16px !important;
+  }
+  .map-notes {
+    display: none;
+  }
+  .list-heading {
+    margin-top: 5px;
+  }
+  .workspace {
+    grid-template-rows: auto clamp(322px, 41svh, 380px) auto auto auto;
+    grid-template-areas: 'filters' 'map' 'listhead' 'cards' 'more';
+  }
+  .title-line {
+    margin-top: 17px;
+    margin-bottom: 14px;
+    gap: 12px;
+  }
+  .restaurant-list,
+  .skeletons {
+    grid-template-rows: repeat(3, 145px);
+  }
+}
+@media (max-width: 405px) {
+  .filters button > .caret {
+    display: none;
+  }
+  .participants:has(.face-count) .caret {
+    display: none;
+  }
+  .participants:has(.face-count) .avatar,
+  .participants .face-count {
+    width: 27px !important;
+    height: 27px !important;
+  }
+  .voters:has(.face-count) .faces .avatar:nth-child(n + 2) {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  .people-actions {
+    gap: 4px;
+  }
+  .participants:has(.face-count) {
+    gap: 4px;
+  }
+  .participants:has(.face-count) .faces {
+    margin-right: 0;
+  }
+  .filters {
+    gap: 5px;
+    grid-template-columns: auto auto auto 30px;
+  }
+  .filters > button {
+    font-size: 11.5px;
+    padding: 0 4px;
+  }
+  .filters > button:nth-child(2) > svg {
+    display: none;
+  }
+}
+.filter-short {
+  display: none;
+}
+@media (max-width: 610px) {
+  .filter-short {
+    display: inline;
+  }
+  .filter-full {
+    display: none;
+  }
+}
+@media (max-width: 435px) {
+  .filters button > .caret {
+    display: none;
+  }
+}
+@container controls (max-width:665px) {
+  .filter-short {
+    display: inline;
+  }
+  .filter-full {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .filters > button:first-child > svg {
+    display: none;
+  }
+  .food-meta .rating small {
+    font-size: 9px;
+  }
+}

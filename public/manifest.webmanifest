@@ -1,0 +1,31 @@
+{
+  "name": "饭搭岛 · 一起约饭",
+  "short_name": "饭搭岛",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    {
+      "src": "./brand/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./brand/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./",
+  "scope": "./",
+  "description": "和朋友从不同地点出发，找一家大家都方便的餐厅。",
+  "categories": [
+    "food",
+    "social",
+    "navigation"
+  ]
+}

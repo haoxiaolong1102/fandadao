@@ -1,0 +1,218 @@
+/** End-to-end smoke test. Isolated in-memory database and three browser identities. */
+import { chromium, type Page, type Locator } from 'playwright'
+import { strict as assert } from 'node:assert'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { startTestServer } from './server'
+const { base, stop } = await startTestServer()
+const browser = await chromium.launch({
+  headless: true,
+  ...(existsSync('/Applications/Google Chrome.app') ? { channel: 'chrome' } : {}),
+})
+const dir = 'output/playwright'
+mkdirSync(dir, { recursive: true })
+const errors: string[] = []
+const pages: Page[] = []
+async function person(w: number, h: number, phone = false) {
+  const context = await browser.newContext({
+    viewport: { width: w, height: h },
+    locale: 'zh-CN',
+    timezoneId: 'Asia/Shanghai',
+    reducedMotion: 'reduce',
+    isMobile: phone,
+    hasTouch: phone,
+    deviceScaleFactor: 1,
+  })
+  const page = await context.newPage()
+  page.setDefaultTimeout(7000)
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('response', (r) => {
+    if (r.status() >= 400) errors.push(r.status() + ' ' + r.url().split('?')[0])
+  })
+  pages.push(page)
+  return page
+}
+const shot = (page: Page, name: string) =>
+  page.screenshot({ path: dir + '/' + name + '.png', animations: 'disabled' })
+const dialog = (p: Page) => p.getByRole('dialog')
+const button = (p: Page | Locator, name: string | RegExp) =>
+  p.getByRole('button', { name, exact: typeof name === 'string' })
+const click = (p: Page | Locator, name: string | RegExp) => button(p, name).click()
+const ready = async (page: Page, people: number) => {
+  await page.locator('.restaurant-card').first().waitFor()
+  await page
+    .locator('.person-marker')
+    .nth(people - 1)
+    .waitFor()
+  await page.locator('.restaurant-list.updating').waitFor({ state: 'hidden' })
+  assert.equal(await page.locator('.person-marker').count(), people)
+}
+async function guest(page: Page, url: string, name: string, start: string, mode: string) {
+  await page.goto(url)
+  await page.getByRole('heading', { name: '下班碰个面' }).waitFor()
+  await page.getByLabel('昵称', { exact: true }).fill(name)
+  assert.ok(await button(page, '加入饭局').isDisabled())
+  await click(page, '选择头像')
+  await click(page, name === '小陈' ? '头像 2' : '头像 3')
+  await click(page, start)
+  await click(page, mode)
+  await click(page, '加入饭局')
+  await page.locator('.restaurant-card').first().waitFor()
+}
+try {
+  const host = await person(1440, 900)
+  const friend = await person(390, 844, true),
+    other = await person(1280, 800)
+  await host.goto(base)
+  await ready(host, 3)
+  await shot(host, 'e2e-demo')
+  assert.ok((await host.title()).startsWith('饭搭岛'))
+  assert.equal(await host.locator('.navbar .logo img').getAttribute('alt'), '饭搭岛')
+  assert.equal(await host.locator('.person-pic .avatar.crew').count(), 3)
+  console.log('✓ Branded three-member example loaded')
+  const firstName = await host.locator('.card-title').first().innerText()
+  await click(host, '收藏' + firstName)
+  await button(host, '取消收藏' + firstName).waitFor()
+  await click(host, '我的收藏')
+  await host.getByText(firstName, { exact: true }).waitFor()
+  await click(host, '一起约饭')
+  await ready(host, 3)
+  await click(host, '投一票 ' + firstName)
+  await button(host, '撤回投票 ' + firstName).waitFor()
+  await click(host, '撤回投票 ' + firstName)
+  await button(host, '投一票 ' + firstName).waitFor()
+  await click(host, '换一批')
+  assert.notEqual(await host.locator('.card-title').first().innerText(), firstName)
+  await click(host, '智能排序')
+  await click(host, '价格最低')
+  await host.getByRole('switch', { name: '显示路况和路线' }).click()
+  await host.getByText('模拟路况', { exact: true }).waitFor()
+  await shot(host, 'e2e-traffic')
+  await click(host, '全屏地图')
+  await click(host, '放大')
+  await click(host, '回到全部成员')
+  await click(host, '退出全屏')
+  await click(host, '菜系不限')
+  await click(dialog(host), '粤菜')
+  await click(dialog(host), '保存')
+  await host.locator('.restaurant-card').nth(2).waitFor({ state: 'detached' })
+  const categories = await host.locator('.food-meta span:last-child').allTextContents()
+  assert.ok(categories.length > 0 && categories.every((c) => c === '粤菜'))
+  console.log('✓ Favorites, retraction, sorting, traffic, fullscreen, cuisine filtering')
+  await click(host, '发起饭局')
+  await dialog(host).getByLabel('饭局名称').fill('下班碰个面')
+  await click(dialog(host), '下一步')
+  assert.ok(await button(dialog(host), '创建并邀请好友').isDisabled())
+  await click(dialog(host), '江宁路')
+  await click(dialog(host), '创建并邀请好友')
+  const invite = await dialog(host).getByLabel('邀请链接').inputValue()
+  assert.ok(invite.startsWith(base + '/?join='))
+  await click(dialog(host), '邀请卡')
+  const preview = dialog(host).locator('.poster-preview')
+  await preview.waitFor()
+  await preview.evaluate((img) => (img as HTMLImageElement).decode())
+  const download = host.waitForEvent('download')
+  await dialog(host).getByRole('link', { name: '保存图片' }).click()
+  const saved = await download
+  const pixels = readFileSync(await saved.path())
+  assert.ok(saved.suggestedFilename().startsWith('饭搭岛-'))
+  assert.equal(pixels.readUInt32BE(16), 1080)
+  assert.equal(pixels.readUInt32BE(20), 1350)
+  await click(dialog(host), '返回')
+  assert.equal(await dialog(host).getByLabel('邀请链接').inputValue(), invite)
+  console.log('✓ Invite card generated and downloaded as a 1080 × 1350 PNG')
+  await click(dialog(host), '关闭')
+  await ready(host, 1)
+  await shot(host, 'e2e-alone')
+  await Promise.all([
+    guest(friend, invite, '小陈', '陆家嘴', '公共交通'),
+    guest(other, invite, '阿南', '嘉善路', '驾车'),
+  ])
+  for (const p of pages) await ready(p, 3)
+  console.log('✓ Two guests have joined via the link, all clients see three participants')
+  await shot(host, 'e2e-real')
+  await shot(friend, 'e2e-real-phone')
+  const selected = await host.locator('.card-title').first().innerText()
+  const allNames = await Promise.all(pages.map((p) => p.locator('.card-title').first().innerText()))
+  assert.ok(allNames.every((t) => t === selected))
+  await friend.locator('.card-title').first().click()
+  await click(dialog(friend), '我吃过，写评价')
+  await click(dialog(friend), '5 星')
+  await dialog(friend).getByLabel('用餐人均').fill('96')
+  await dialog(friend).getByLabel('评价内容').fill('上次来吃过，推荐大家一起点菜')
+  await shot(friend, 'review-phone')
+  await click(dialog(friend), '提交评价')
+  await dialog(friend).getByText('上次来吃过，推荐大家一起点菜').waitFor()
+  await click(dialog(friend), '关闭')
+  await Promise.all(pages.map((p) => p.locator('.restaurant-card').first().getByText('约¥96/人').waitFor()))
+  for (const p of pages) await ready(p, 3)
+  console.log('✓ Explicit start selection, candidate feedback and average price shared before voting')
+  await Promise.all(pages.map((p) => p.locator('.vote-btn').first().click()))
+  await Promise.all(pages.map((p) => p.locator('.voters').first().getByText('3 票').waitFor()))
+  console.log('✓ Three concurrent votes synchronized')
+  await Promise.all([click(friend, '饭局群聊'), click(host, '饭局群聊')])
+  await friend.getByLabel('聊天内容').fill('我会提前一点出门！')
+  await click(dialog(friend), '发送')
+  await dialog(host).getByText('我会提前一点出门！').waitFor()
+  await shot(host, 'e2e-chat')
+  await click(dialog(host), '关闭')
+  await click(dialog(friend), '关闭')
+  await friend.locator('.card-title').first().click()
+  assert.equal(await button(dialog(friend), '就吃这家').count(), 0)
+  await click(dialog(friend), '关闭')
+  console.log('✓ Chat delivered, guest cannot finalize')
+  await host.locator('.card-title').first().click()
+  await shot(host, 'e2e-detail')
+  await click(dialog(host), '就吃这家')
+  await click(dialog(host), '确认定店')
+  await Promise.all(
+    pages.map((p) => p.locator('.confirmed h2').getByText(selected, { exact: true }).waitFor()),
+  )
+  await shot(host, 'e2e-confirmed')
+  await click(dialog(host), '关闭')
+  await click(friend, '写下用餐评价')
+  await click(dialog(friend), '5 星')
+  await friend.getByLabel('评价内容').fill('交通方便，适合朋友聚餐')
+  await click(dialog(friend), '提交评价')
+  await dialog(friend).getByText('交通方便，适合朋友聚餐').waitFor()
+  await host.reload()
+  await click(host, '查看路线和聚餐安排')
+  await dialog(host).getByText('交通方便，适合朋友聚餐').waitFor()
+  const link = await dialog(host).getByRole('link', { name: '高德地图导航' }).getAttribute('href')
+  assert.ok(link?.includes('https://uri.amap.com/navigation'))
+  console.log('✓ Venue confirmed, preserved on reload, review synchronized, navigation link correct')
+  await click(dialog(host), '关闭')
+  await click(host, '重新开放投票')
+  await click(dialog(host), '确认重新开放')
+  for (const p of pages) await ready(p, 3)
+  await click(host, '邀请好友')
+  await click(dialog(host), '更换邀请链接')
+  await click(dialog(host), '确认更换')
+  assert.notEqual(await dialog(host).getByLabel('邀请链接').inputValue(), invite)
+  await click(dialog(host), '关闭')
+  await host.reload()
+  await ready(host, 3)
+  assert.equal(await host.locator('.vote-row').first().getByText('3 票').count(), 1)
+  await click(host, '智能排序')
+  await click(host, '票数最多')
+  const second = await host.locator('.card-title').nth(1).innerText()
+  await host.locator('.card-title').nth(1).click()
+  await click(dialog(host), '就吃这家')
+  await friend.locator('.vote-btn').nth(2).click()
+  await host.locator('.restaurant-card').nth(1).getByText('1 票').waitFor()
+  assert.equal(await dialog(host).locator('h3').innerText(), second)
+  await friend.locator('.mode-filter').click()
+  await click(dialog(friend), '骑行')
+  await click(dialog(friend), '保存')
+  await dialog(host).waitFor({ state: 'hidden' })
+  await ready(host, 3)
+  console.log('✓ A vote cannot switch the open confirmation to another venue, mode changes reset it')
+  assert.deepEqual(errors, [])
+  console.log('✓ Reopened, invitation rotated, votes restored, no unexpected browser errors')
+} catch (error) {
+  for (let i = 0; i < pages.length; i++) await shot(pages[i], 'e2e-failure-' + i).catch(() => {})
+  console.error(errors)
+  throw error
+} finally {
+  await browser.close()
+  await stop()
+}

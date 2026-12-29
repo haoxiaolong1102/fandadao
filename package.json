@@ -1,0 +1,68 @@
+{
+  "name": "fandadao",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "tsx server/index.ts",
+    "start": "tsx server/index.ts --production",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "tsx tests/e2e.ts",
+    "share": "tsx server/index.ts --production --lan",
+    "test:layout": "tsx tests/layout.ts",
+    "format": "prettier --write \"{src,shared,server,tests,scripts}/**/*.{css,ts,tsx}\" index.html vite.config.ts tsconfig.json",
+    "verify": "npm run build && npm test && npm run test:e2e && npm run test:layout && npm run test:platform",
+    "test:platform": "tsx tests/platform.ts",
+    "test:desktop": "node tests/desktop.mjs",
+    "bundle": "npm run build && node scripts/platform/bundle.mjs",
+    "package:android": "bash scripts/platform/android.sh",
+    "package:ios": "bash scripts/platform/ios.sh",
+    "package:windows": "bash scripts/platform/windows.sh",
+    "package:mac": "bash scripts/platform/mac.sh",
+    "package:all": "npm run bundle && npm run package:android && npm run package:ios && npm run package:windows && npm run package:mac && python3 scripts/platform/verify-payloads.py --write-manifest && npm run package:offline && node scripts/platform/server-kit.mjs",
+    "verify:packages": "python3 scripts/platform/verify-payloads.py",
+    "package:offline": "node scripts/platform/offline.mjs",
+    "package:server": "npm run bundle && node scripts/platform/server-kit.mjs",
+    "test:offline": "node tests/portable.mjs",
+    "test:server": "node tests/server-kit.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.3.0",
+    "fflate": "0.8.4",
+    "lucide-react": "^0.577.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@mapbox/vector-tile": "^2.0.5",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/pbf": "^3.0.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "esbuild": "0.28.2",
+    "pbf": "^4.0.2",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "5.9",
+    "vite": "^7.3.8"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haoxiaolong1102/fandadao.git"
+  },
+  "description": "饭搭岛 · 把每个人的出发点、预算和口味放在一起，选出大家都方便的餐厅。",
+  "homepage": "https://heliuai.com/toolkit/fandadao"
+}
